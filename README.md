@@ -24,6 +24,13 @@ are built from the outline's own lists (for example, a time rule offered as
 the answer to a manner question) or from its myths. The only original words
 are headlines, activity instructions, and wrong-answer distractors.
 
+### Institutional neutrality tab, 2026-11-30
+
+Lesson 2 has a third tab, Institutional Neutrality, with the same copy as the
+Lesson 3 card and a pointer to the Institutional Neutrality course. It has no
+question; opening it counts toward the lesson. When the course link is ready,
+set `links.neutralityCourse` in `config.js` and the course name becomes a link.
+
 ### Program owner review, version 3, 2026-11-30 (applied)
 
 From *Free Expression Training: Proposed Edits* (V3 column): What you will

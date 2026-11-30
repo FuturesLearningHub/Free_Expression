@@ -182,7 +182,7 @@ if(narr.auto) window.setTimeout(narrPlay, 600);
 /* ══════════ PROGRESS ══════════ */
 var SECTIONS = [
   { k:'why',        no:'01', name:'Why free expression matters', how:'Open the history and answer the check' },
-  { k:'principles', no:'02', name:'Open forums and civil discourse', how:'Open both and answer each question' },
+  { k:'principles', no:'02', name:'Open forums, civil discourse, and neutrality', how:'Open all three and answer each question' },
   { k:'role',       no:'03', name:'Our responsibility as staff', how:'Pick what staff should model' },
   { k:'myths',      no:'04', name:'Common misconceptions',       how:'Agree or disagree with all five' },
   { k:'tpm',        no:'05', name:'Time, place, and manner',     how:'Open time, place, and manner' },
@@ -333,7 +333,7 @@ document.addEventListener('fe:drilldone', function(e){ if(e.detail === 'why'){ w
 
 /* ══════════ tabs with one check each: the three principles, and time / place / manner ══════════ */
 var TABSETS = {
-  principles: { prog:'principles', label:'Open forums and civil discourse', tabs:[
+  principles: { prog:'principles', label:'Open forums, civil discourse, and institutional neutrality', tabs:[
     { name:'Open Forums', lead:'Spaces and opportunities in which different ideas and perspectives can be presented, questioned, debated, and tested. Open forums can include:', list:[
         'Classroom conversations', 'Lectures and speaker programs', 'Debates', 'Student organization events', 'Dialogue programs', 'Public forums', 'Peaceful demonstrations and counterexpression', 'Informal conversations across difference'],
       q:'Which of these can be an open forum?', opts:['Only lectures and formal debates', 'Only events planned in advance', 'Classroom conversations, peaceful demonstrations, and informal conversations across difference, among others'], a:2,
@@ -342,7 +342,10 @@ var TABSETS = {
         'Ask before assuming.', 'Listen to understand before responding.', 'Separate a person from an argument.', 'Ask questions that test ideas rather than attack people.', 'Use evidence and reasoning.', 'Acknowledge uncertainty.', 'Be willing to revise your own assumptions.', 'Make room for disagreement.', 'Remember that another person may have information or insight you do not.'],
       listH:'Habits staff can model',
       q:'Which of these does civil discourse require?', opts:['Reaching consensus', 'Avoiding difficult topics', 'None of these; it is a way to engage disagreement productively'], a:2,
-      x:'Civil discourse does not require agreement, avoiding difficult topics, suppressing strongly held views, pretending differences do not exist, or reaching consensus.' }
+      x:'Civil discourse does not require agreement, avoiding difficult topics, suppressing strongly held views, pretending differences do not exist, or reaching consensus.' },
+    { name:'Institutional Neutrality', lead:'Vanderbilt’s leadership refrains from publicly taking positions on political or social matters unless they directly affect the university’s core purpose of transformative education and pathbreaking research.', list:[],
+      takeH:'In your staff role', take:'Abide by institutional neutrality.',
+      more:'You can review this concept in more detail in the Institutional Neutrality course.', moreLink:'neutralityCourse' }
   ]},
   tpm: { prog:'tpm', label:'Time, place, and manner', tabs:[
     { name:'Time', lead:'Expression may be subject to reasonable limits on when and for how long it occurs.', listH:'Under Vanderbilt’s Freedom of Expression policy:', list:[
@@ -359,16 +362,23 @@ var TABSETS = {
         'Block entrances or exits.', 'Prevent others from entering or participating in an event.', 'Prevent an audience from hearing or seeing a speaker.', 'Materially disrupt teaching, administration, or other authorized university activities.', 'Impede pedestrian or vehicular movement.', 'Cause physical harm or property damage.', 'Violate applicable noise and amplified-sound rules.', 'Engage in disorderly conduct or other conduct prohibited by university policy.'] }
   ]}
 };
+/* a tab's closing note; with moreLink set and a URL in config.js links, the course name becomes a link */
+function moreHtml(t){
+  if(!t.more) return '';
+  var url = t.moreLink && C.links && C.links[t.moreLink], h = esc(t.more);
+  if(url) h = h.replace('Institutional Neutrality course', '<a href="' + esc(url) + '" target="_blank" rel="noopener">Institutional Neutrality course</a>');
+  return '<p class="fe-small">' + h + '</p>';
+}
 function buildTabs(box){
   var name = box.getAttribute('data-tabs'), T = TABSETS[name]; if(!T) return;
   var status = $('#' + name + 'Status'), answered = {}, n = T.tabs.length, id = name;
   box.innerHTML = '<div class="fe-tabs" role="tablist" aria-label="' + esc(T.label) + '" style="grid-template-columns:repeat(' + n + ',1fr)">' + T.tabs.map(function(t, i){
       return '<button type="button" role="tab" id="' + id + 'Tab' + i + '" aria-controls="' + id + 'Panel' + i + '" aria-selected="' + (i === 0 ? 'true' : 'false') + '" tabindex="' + (i === 0 ? '0' : '-1') + '" data-t="' + i + '"><b>' + esc(t.name) + '</b><span class="fe-tab-ok" aria-hidden="true"></span></button>'; }).join('') + '</div>' +
     T.tabs.map(function(t, i){
-      return '<div class="fe-panel" role="tabpanel" id="' + id + 'Panel' + i + '" aria-labelledby="' + id + 'Tab' + i + '"' + (i === 0 ? '' : ' hidden') + '><div class="fe-panel-grid"><div>' +
+      return '<div class="fe-panel" role="tabpanel" id="' + id + 'Panel' + i + '" aria-labelledby="' + id + 'Tab' + i + '"' + (i === 0 ? '' : ' hidden') + '><div class="fe-panel-grid' + (t.q ? '' : ' fe-one') + '"><div>' +
         '<p class="fe-lead">' + esc(t.lead) + '</p>' + (t.listH ? '<p class="v-label fe-listh">' + esc(t.listH) + '</p>' : '') +
-        '<ul class="fe-list' + (t.list.length > 6 ? ' two' : '') + '">' + t.list.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + (t.more ? '<p class="fe-small">' + esc(t.more) + '</p>' : '') +
-        (t.take ? '<p class="fe-take"><span class="v-label">' + esc(t.takeH) + '</span>' + esc(t.take) + '</p>' : '') + '</div>' +
+        (t.list.length ? '<ul class="fe-list' + (t.list.length > 6 ? ' two' : '') + '">' + t.list.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+        (t.take ? '<p class="fe-take"><span class="v-label">' + esc(t.takeH) + '</span>' + esc(t.take) + '</p>' : '') + moreHtml(t) + '</div>' +
         (t.q ? '<div><div class="v-deck"><div class="dq cur" data-i="' + i + '"><p class="dq-s"><b>' + esc(t.name) + '</b>' + esc(t.q) + '</p><div class="dq-opts fe-stack" role="group" aria-label="Choose one">' +
           t.opts.map(function(o, oi){ return '<button type="button" data-o="' + oi + '" aria-pressed="false">' + esc(o) + '</button>'; }).join('') + '</div><p class="dq-x" role="status"></p></div></div>' : '') +
         (t.reflect ? '<div class="fe-card fe-reflect fe-mini"><label class="v-label" for="forumReflect">Reflection (optional)</label><p class="fe-q">' + esc(t.reflect) + '</p><textarea id="forumReflect" rows="2"></textarea><div class="fe-row"><button type="button" class="btn btn-ghost btn-sm" id="forumSave">Save</button><span class="fe-saved" id="forumSaved" role="status" aria-live="polite"></span></div></div>' : '') +
@@ -377,9 +387,9 @@ function buildTabs(box){
   var tabs = $$('[role="tab"]', box), panels = $$('[role="tabpanel"]', box);
   var hasQ = T.tabs.some(function(t){ return t.q; });
   if(!hasQ) box.classList.add('fe-noq');
-  function paint(){ var k = Object.keys(answered).length; if(status) status.textContent = k + ' of ' + n + (hasQ ? ' answered.' : ' opened.') + (k === n ? ' Activity complete.' : ''); if(k === n) progDone(T.prog); }
+  function paint(){ var k = Object.keys(answered).length; if(status) status.textContent = k + ' of ' + n + (hasQ ? ' done.' : ' opened.') + (k === n ? ' Activity complete.' : ''); if(k === n) progDone(T.prog); }
   function sel(i, focus){
-    if(!hasQ && !answered[i]){ answered[i] = 1; tabs[i].classList.add('done'); paint(); }
+    if(!T.tabs[i].q && !answered[i]){ answered[i] = 1; tabs[i].classList.add('done'); paint(); }
     tabs.forEach(function(t, ti){ t.setAttribute('aria-selected', ti === i ? 'true' : 'false'); t.tabIndex = ti === i ? 0 : -1; });
     panels.forEach(function(p, pi){ p.hidden = pi !== i; });
     if(focus) tabs[i].focus();

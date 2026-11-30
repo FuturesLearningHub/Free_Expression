@@ -20,7 +20,9 @@ window.FE_CONFIG = {
     installations: 'https://studenthandbook.vanderbilt.edu/node/954',
     principles: 'https://www.vanderbilt.edu/principles/statement-of-principles/',
     creed: 'https://studenthandbook.vanderbilt.edu/the-vanderbilt-community-creed',
-    dialogue: 'https://www.vanderbilt.edu/dialogue-vanderbilt/'
+    dialogue: 'https://www.vanderbilt.edu/dialogue-vanderbilt/',
+    /* the Institutional Neutrality course; when set, Lesson 2's neutrality tab links to it */
+    neutralityCourse: ''
   },
   /* narration: ElevenLabs clips in assets/audio/fe/<key>.mp3, recorded by the
      "Record narration with ElevenLabs" action. Any clip not recorded yet falls

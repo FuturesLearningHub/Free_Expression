@@ -244,3 +244,6 @@
 @media (min-width:900px){ .fe-obj-stage .fe-obj{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
 #momentList button{ grid-template-columns:minmax(0,1fr); }
 #momentList button span{ grid-column:1; }
+/* a tab without a question (Lesson 2, institutional neutrality) uses the full width */
+.fe-panel-grid.fe-one{ grid-template-columns:minmax(0,1fr); max-width:80ch; }
+.fe-panel-grid.fe-one .fe-lead{ font-size:1.05rem; }
