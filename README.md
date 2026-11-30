@@ -151,9 +151,9 @@ The five-question check covers objectives 2, 4, and 5 (four of five to pass). Th
 
 ## Narration
 
-ElevenLabs voice `X03mvPuTfprif8QBAVeJ` (Christina - Natural Conversational
-American Female Narrator, https://elevenlabs.io/voices/X03mvPuTfprif8QBAVeJ;
-earlier Ken Franson `kJKMPwrIKzwVkMKOfRtr`, then briefly Todd `g14YnDYCsy3k7XLlcKlO`), model
+ElevenLabs voice `hpp4J3VqNfWAUOO0d1Us` (chosen 2026-11-30; earlier Ken Franson
+`kJKMPwrIKzwVkMKOfRtr`, briefly Todd `g14YnDYCsy3k7XLlcKlO`, then Christina
+`X03mvPuTfprif8QBAVeJ`), model
 `eleven_multilingual_v2`, settings in `.github/tts.json`, levelled to -16 LUFS.
 12 clips, one per page, about 5,400 characters.
 
