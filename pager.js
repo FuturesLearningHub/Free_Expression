@@ -18,7 +18,7 @@ try{
     { sel:'#myths',        key:'myths',      label:'Lesson 3: Common misconceptions',               mode:'whole' },
     { sel:'#tpm',          key:'tpm',        label:'Lesson 4: Time, place, manner', mode:'whole' },
     { sel:'#context',      key:'context',    label:'Lesson 4: Relevant policies', mode:'whole' },
-    { sel:'#staffrole',    key:'staffrole',  label:'Lesson 5: Staff role',      mode:'whole' },
+    { sel:'#staffrole',    key:'staffrole',  label:'Lesson 5: The role of staff',mode:'whole' },
     { sel:'#quiz',         key:'quiz',       label:'Lesson 6: Final check',         mode:'whole' },
     { sel:'#practice',     key:'practice',   label:'Lesson 6: Principle to practice', mode:'whole' },
     { sel:'#learn',        key:'learn',      label:'Resources',                     mode:'whole', extras:['footer'] }

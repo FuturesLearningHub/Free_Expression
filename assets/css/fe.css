@@ -238,3 +238,9 @@
 /* lesson 5: the scenarios on their own page */
 .fe-calls-wide{ margin-top:6px; }
 #staffrole .v-h{ margin-bottom:10px; }
+
+/* V3 review: heading above the objectives; history drop-down without a year */
+.fe-obj-stage{ grid-template-columns:minmax(0,1fr); gap:clamp(10px,2vh,18px); }
+@media (min-width:900px){ .fe-obj-stage .fe-obj{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+#momentList button{ grid-template-columns:minmax(0,1fr); }
+#momentList button span{ grid-column:1; }

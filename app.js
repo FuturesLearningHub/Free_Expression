@@ -187,9 +187,9 @@ var SECTIONS = [
   { k:'myths',      no:'04', name:'Common misconceptions',       how:'Agree or disagree with all five' },
   { k:'tpm',        no:'05', name:'Time, place, and manner',     how:'Open time, place, and manner' },
   { k:'context',    no:'06', name:'Relevant policies',           how:'Open all four policies' },
-  { k:'staffrole',  no:'07', name:'Staff role',                  how:'Answer all three scenarios' },
+  { k:'staffrole',  no:'07', name:'The role of staff',           how:'Answer all three scenarios' },
   { k:'quiz',       no:'08', name:'Final check',                 how:'Score 4 of 5' },
-  { k:'practice',   no:'09', name:'From principle to practice',  how:'Pick a question and commit to one move' }
+  { k:'practice',   no:'09', name:'From principle to practice',  how:'Pick a question and commit to your next move' }
 ];
 function progIs(k){ return get('p-' + k) === '1'; }
 function progWrite(k, v){ set('p-' + k, v ? '1' : null); }
@@ -658,7 +658,7 @@ function buildPrint(){
   ];
   html += '<section class="ps-recap"><h2>What the course covered</h2><ol>' + RECAP.map(function(r, i){ return '<li><span class="ps-n">' + (i + 1) + '</span><span><b>' + esc(r[0]) + '.</b> ' + esc(r[1]) + '</span></li>'; }).join('') + '</ol></section>';
   html += '<section class="ps-row"><div class="ps-stat"><b>' + done + '/' + SECTIONS.length + '</b><span>activities complete</span></div><div class="ps-stat"><b>' + (score === null ? '&ndash;' : esc(score) + '/5') + '</b><span>final check score</span></div><div class="ps-stat"><b>' + (get('myths-believed') === null ? '&ndash;' : esc(get('myths-believed')) + '/5') + '</b><span>misconceptions I agreed with</span></div></section>';
-  html += '<section><h2>My one move</h2>' + (pick !== null ? '<p class="ps-sub">' + esc(CONSIDER[+pick] || '') + '</p>' : '') + '<p class="ps-write">' + (move ? esc(move) : '<span class="ps-empty">Not written yet. Lesson 6, from principle to practice.</span>') + '</p>' +
+  html += '<section><h2>My next move</h2>' + (pick !== null ? '<p class="ps-sub">' + esc(CONSIDER[+pick] || '') + '</p>' : '') + '<p class="ps-write">' + (move ? esc(move) : '<span class="ps-empty">Not written yet. Lesson 6, from principle to practice.</span>') + '</p>' +
     (forum ? '<h3>Where we create opportunities to encounter different perspectives</h3><p class="ps-write">' + esc(forum) + '</p>' : '') + '</section>';
   html += '<section><h2>My office’s contact</h2><p class="ps-write">Contact: ______________________ &nbsp; Phone: ______________</p></section>';
   html += '<section><h2>Keep these close</h2><table class="ps-table"><tbody>' + [['Freedom of Expression Policy', L.freedomOfExpression], ['Use of University Space', L.useOfSpace], ['Statement of Principles', L.principles], ['Community Creed', L.creed], ['Dialogue Vanderbilt', L.dialogue]].map(function(r){ return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1] || '') + '</td></tr>'; }).join('') + '</tbody></table><p class="ps-foot">A culture to sustain.</p></section>';

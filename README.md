@@ -24,6 +24,18 @@ are built from the outline's own lists (for example, a time rule offered as
 the answer to a manner question) or from its myths. The only original words
 are headlines, activity instructions, and wrong-answer distractors.
 
+### Program owner review, version 3, 2026-11-30 (applied)
+
+From *Free Expression Training: Proposed Edits* (V3 column): What you will
+learn sits above the six objectives; Lesson 1 is titled "Why free expression
+matters at Vanderbilt", uses the new longstanding-commitment blurb (on screen
+and in the voiceover), and drops the 1873 date; Lesson 2 drops the
+"Protecting expression is not the same as endorsing expression" box (the
+idea stays in the voiceover and the first misconception card); Relevant
+policies shows the planning and spontaneous expression text without a
+click-to-open label; Lesson 5 is "The role of staff"; Lesson 6 is "Your next
+move".
+
 ### Program owner review, version 2, 2026-11-05 (applied)
 
 From *Free Expression Training: Proposed Edits* (version 2 column):
