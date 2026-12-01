@@ -24,12 +24,25 @@ are built from the outline's own lists (for example, a time rule offered as
 the answer to a manner question) or from its myths. The only original words
 are headlines, activity instructions, and wrong-answer distractors.
 
+### Reviewer edits, 2026-12-01 (applied)
+
+Objective 4 now reads "Understand time, place, and manner limits, and describe
+how..."; objective 5 reads "Lead in a manner that reflects Vanderbilt's
+approach to freedom of expression." Lesson 1's history is the reviewer's
+rewrite (founding after the Civil War, Chancellor Heard and the IMPACT
+Symposium, and links to *The University and Its Purpose: A Declaration of
+First Principles* and Dialogue Vanderbilt), on screen and in the voiceover;
+the history now opens a panel below its button so the links work. Lesson 3's
+last pair is "Rigorous, respectful debate" vs. "Avoidance of difficult
+topics" (added to the voiceover and print summary). Scenario 3 stands alone:
+"What's the problem?" with a viewpoint choice and a manner choice.
+
 ### Institutional neutrality tab, 2026-11-30
 
-Lesson 2 has a third tab, Institutional Neutrality, with the same copy as the
-Lesson 3 card and a pointer to the Institutional Neutrality course. It has no
-question; opening it counts toward the lesson. When the course link is ready,
-set `links.neutralityCourse` in `config.js` and the course name becomes a link.
+Lesson 2 has a third tab, Institutional Neutrality, with a link to the
+Institutional Neutrality Essentials course (`links.neutralityCourse` in
+`config.js`). It has no question; opening it counts toward the lesson. The
+Lesson 3 neutrality card and its voiceover sentence were removed (2026-12-01).
 
 ### Program owner review, version 3, 2026-11-30 (applied)
 
@@ -125,8 +138,8 @@ checked by an activity. The program owner should approve the wording.
 | 1 | **Explain** why free expression is central to Vanderbilt's academic mission. | Same | Lesson 1 check |
 | 2 | **Distinguish** among free expression, open forums, and civil discourse. | Same | Lesson 2, three checks |
 | 3 | **Identify** behaviors staff can model to foster constructive dialogue and intellectual openness. | "Identify ways staff can foster..." | Lesson 3, staff should model |
-| 4 | **Classify** rules as limits on time, place, or manner, and describe how these limits allow expression while protecting the rights of others and the university's ability to carry out its mission. | "Understand how time, place, and manner rules..." | Lesson 4, three checks |
-| 5 | **Select** the response that best reflects Vanderbilt's approach in situations staff may encounter. | "Apply these principles to situations..." | Lesson 5, three scenarios |
+| 4 | **Understand** time, place, and manner limits, and describe how these limits allow expression while protecting the rights of others and the university's ability to carry out its mission. | "Understand how time, place, and manner rules..." | Lesson 4, three checks |
+| 5 | **Lead** in a manner that reflects Vanderbilt's approach to freedom of expression. | "Apply these principles to situations..." | Lesson 5, three scenarios |
 | 6 | **Describe** one way you will model or strengthen Vanderbilt's commitment to free expression and civil discourse in your role. | New; from outline VIII (reflection) | Lesson 6, your one move |
 
 The five-question check covers objectives 2, 4, and 5 (four of five to pass). The four-definitions activity in Lesson 4 stays as practice; its objective was removed at the program owner's request (2026-10-26 review).

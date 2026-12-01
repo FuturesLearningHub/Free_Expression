@@ -21,8 +21,8 @@ window.FE_CONFIG = {
     principles: 'https://www.vanderbilt.edu/principles/statement-of-principles/',
     creed: 'https://studenthandbook.vanderbilt.edu/the-vanderbilt-community-creed',
     dialogue: 'https://www.vanderbilt.edu/dialogue-vanderbilt/',
-    /* the Institutional Neutrality course; when set, Lesson 2's neutrality tab links to it */
-    neutralityCourse: ''
+    /* Institutional Neutrality Essentials (Oracle Learning); Lesson 2's neutrality tab links to it */
+    neutralityCourse: 'https://ecsr.fa.us2.oraclecloud.com:443/fscmUI/redwood/learner/learn/redirect?learningItemId=300003042872864&learningItemType=ORA_CLASS'
   },
   /* narration: ElevenLabs clips in assets/audio/fe/<key>.mp3, recorded by the
      "Record narration with ElevenLabs" action. Any clip not recorded yet falls

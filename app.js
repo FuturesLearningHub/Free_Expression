@@ -313,7 +313,8 @@ document.addEventListener('fe:drilldone', function(e){ if(e.detail === 'why'){ w
 (function(){
   var list = $('#momentList'); if(!list) return;
   $$('button', list).forEach(function(b, i){ b.addEventListener('click', function(){
-    var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o ? 'true' : 'false');
+    var o = b.getAttribute('aria-expanded') !== 'true', d = document.getElementById(b.getAttribute('aria-controls'));
+    b.setAttribute('aria-expanded', o ? 'true' : 'false'); if(d) d.hidden = !o;
     if(o){ whySeen[i] = 1; whyMaybeDone(); }
   }); });
 })();
@@ -345,7 +346,7 @@ var TABSETS = {
       x:'Civil discourse does not require agreement, avoiding difficult topics, suppressing strongly held views, pretending differences do not exist, or reaching consensus.' },
     { name:'Institutional Neutrality', lead:'Vanderbilt’s leadership refrains from publicly taking positions on political or social matters unless they directly affect the university’s core purpose of transformative education and pathbreaking research.', list:[],
       takeH:'In your staff role', take:'Abide by institutional neutrality.',
-      more:'You can review this concept in more detail in the Institutional Neutrality course.', moreLink:'neutralityCourse' }
+      more:'You can review this concept in more detail in the Institutional Neutrality Essentials course.', moreLink:'neutralityCourse' }
   ]},
   tpm: { prog:'tpm', label:'Time, place, and manner', tabs:[
     { name:'Time', lead:'Expression may be subject to reasonable limits on when and for how long it occurs.', listH:'Under Vanderbilt’s Freedom of Expression policy:', list:[
@@ -366,7 +367,7 @@ var TABSETS = {
 function moreHtml(t){
   if(!t.more) return '';
   var url = t.moreLink && C.links && C.links[t.moreLink], h = esc(t.more);
-  if(url) h = h.replace('Institutional Neutrality course', '<a href="' + esc(url) + '" target="_blank" rel="noopener">Institutional Neutrality course</a>');
+  if(url) h = h.replace('Institutional Neutrality Essentials', '<a href="' + esc(url) + '" target="_blank" rel="noopener">Institutional Neutrality Essentials</a>');
   return '<p class="fe-small">' + h + '</p>';
 }
 function buildTabs(box){
@@ -434,9 +435,9 @@ var SCENARIOS = {
     { t:'Yes.', best:false, out:'Protest and counterexpression are valued forms of expression. The relevant question is whether the activity complies with university policy and allows others to access and participate in the event.' },
     { t:'No.', best:true, out:'Correct. Protest and counterexpression are valued forms of expression. The relevant question is whether the activity complies with university policy and allows others to access and participate in the event.' }
   ]},
-  ev3: { h:'Scenario 3 · When protest becomes disruption', s:'During an event, protesters repeatedly shout so that the speaker cannot be heard and attendees cannot reasonably participate. What has changed?', opts:[
-    { t:'The protesters’ viewpoint, or their decision to protest.', best:false, out:'The issue is no longer simply the protesters’ viewpoint or their decision to protest.' },
-    { t:'Their manner of expression, which now interferes with the rights of others to participate.', best:true, out:'Correct. Their manner of expression is interfering with the rights of others to participate in the university activity, bringing Vanderbilt’s time, place, and manner rules into play.' }
+  ev3: { h:'Scenario 3 · When protest becomes disruption', s:'During an event, protesters repeatedly shout so that the speaker cannot be heard and attendees cannot reasonably participate. What’s the problem?', opts:[
+    { t:'The protesters have views that differ from those of the speaker.', best:false, out:'Vanderbilt does not restrict expression because of its viewpoint. The protesters’ views are not the issue; their manner of expression is.' },
+    { t:'The protesters’ manner of expression interferes with the ability of others to participate in the event.', best:true, out:'Correct. Their manner of expression is interfering with the ability of others to participate in the university activity, bringing Vanderbilt’s time, place, and manner rules into play.' }
   ]}
 };
 function buildScenario(el){
@@ -491,7 +492,7 @@ var DRILLS = {
   role: { prog:'role', verb:'decided', items:[
     { s:'Staff should model...', opts:['Assumption', 'Curiosity'], a:1, x:'Curiosity over assumption.' },
     { s:'When facilitating dialogue, staff should model...', opts:['Questions', 'Declarations'], a:0, x:'Questions over declarations when facilitating dialogue.' },
-    { s:'Staff should model...', opts:['Confrontation', 'De-escalation'], a:1, x:'De-escalation over confrontation. Staff should also model consistency in applying university rules, and respect for expression while maintaining appropriate boundaries on conduct.' }
+    { s:'Staff should model...', opts:['Avoidance of difficult topics', 'Rigorous, respectful debate'], a:1, x:'Rigorous, respectful debate over avoidance of difficult topics. Staff should also model consistency in applying university rules, de-escalation over confrontation, and respect for expression while maintaining appropriate boundaries on conduct.' }
   ]},
 };
 function buildDrill(el){
@@ -662,7 +663,7 @@ function buildPrint(){
     ['Why it matters', 'The university’s commitment is not merely to allow disagreement, but to maintain an environment in which disagreement and intellectual exploration can occur.'],
     ['Three principles', 'Free expression, open forums, and civil discourse. Protecting expression is not the same as endorsing expression.'],
     ['Institutional neutrality', 'In your staff role, abide by institutional neutrality.'],
-    ['Staff should model', 'Curiosity over assumption, questions over declarations when facilitating dialogue, consistency in applying university rules, de-escalation over confrontation, and respect for expression while maintaining appropriate boundaries on conduct.'],
+    ['Staff should model', 'Curiosity over assumption, questions over declarations when facilitating dialogue, rigorous, respectful debate over avoidance of difficult topics, consistency in applying university rules, de-escalation over confrontation, and respect for expression while maintaining appropriate boundaries on conduct.'],
     ['Time, place, and manner', 'Vanderbilt protects demonstrations, protests, counterprotests, and dissent while maintaining reasonable time, place, and manner rules that protect the university’s educational mission and the rights of others.'],
     ['The staff role', 'Focus on conduct, not viewpoint. Know the appropriate contact, follow the direction of designated university officials, and avoid unnecessary escalation.']
   ];

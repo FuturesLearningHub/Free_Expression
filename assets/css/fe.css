@@ -247,3 +247,10 @@
 /* a tab without a question (Lesson 2, institutional neutrality) uses the full width */
 .fe-panel-grid.fe-one{ grid-template-columns:minmax(0,1fr); max-width:80ch; }
 .fe-panel-grid.fe-one .fe-lead{ font-size:1.05rem; }
+
+/* Lesson 1 history panel (links cannot sit inside the button) */
+.fe-history{ border:1px solid var(--eyebrow); border-top:0; background:var(--card2); border-radius:0 0 var(--r) var(--r); margin-top:-9px; padding:10px 14px 14px; }
+.fe-history p{ margin:0; color:var(--tx2); font-size:.95rem; line-height:1.55; }
+.fe-history a{ color:var(--link); text-decoration:underline; text-underline-offset:3px; }
+.fe-history cite{ font-style:italic; }
+#momentList button[aria-expanded="true"]{ border-radius:var(--r) var(--r) 0 0; }
