@@ -144,7 +144,7 @@ checked by an activity. The program owner should approve the wording.
 | # | Objective | Outline wording it replaces | Measured by |
 | --- | --- | --- | --- |
 | 1 | **Explain** why free expression is central to Vanderbilt's academic mission. | Same | Lesson 1 check |
-| 2 | **Distinguish** among free expression, open forums, and civil discourse. | Same | Lesson 2, three checks |
+| 2 | **Distinguish** among free expression, open forums, civil discourse, and institutional neutrality. | Same | Lesson 2, three checks |
 | 3 | **Identify** behaviors staff can model to foster constructive dialogue and intellectual openness. | "Identify ways staff can foster..." | Lesson 3, staff should model |
 | 4 | **Understand** time, place, and manner limits, and describe how these limits allow expression while protecting the rights of others and the university's ability to carry out its mission. | "Understand how time, place, and manner rules..." | Lesson 4, three checks |
 | 5 | **Lead** in a manner that reflects Vanderbilt's approach to freedom of expression. | "Apply these principles to situations..." | Lesson 5, three scenarios |
