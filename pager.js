@@ -15,12 +15,12 @@ try{
     { sel:'#why',          key:'why',        label:'Lesson 1: Why it matters',      mode:'whole' },
     { sel:'#principles',   key:'principles', label:'Lesson 2: The core principles', mode:'whole' },
     { sel:'#role',         key:'role',       label:'Lesson 3: Our responsibility',  mode:'whole' },
-    { sel:'#myths',        key:'myths',      label:'Lesson 3: Common misconceptions',               mode:'whole' },
-    { sel:'#tpm',          key:'tpm',        label:'Lesson 4: Time, place, manner', mode:'whole' },
-    { sel:'#context',      key:'context',    label:'Lesson 4: Relevant policies', mode:'whole' },
-    { sel:'#staffrole',    key:'staffrole',  label:'Lesson 5: The role of staff',mode:'whole' },
-    { sel:'#quiz',         key:'quiz',       label:'Lesson 6: Final check',         mode:'whole' },
-    { sel:'#practice',     key:'practice',   label:'Lesson 6: Principle to practice', mode:'whole' },
+    { sel:'#myths',        key:'myths',      label:'Lesson 4: Common misconceptions',               mode:'whole' },
+    { sel:'#tpm',          key:'tpm',        label:'Lesson 5: Time, place, manner', mode:'whole' },
+    { sel:'#context',      key:'context',    label:'Lesson 6: Relevant policies', mode:'whole' },
+    { sel:'#staffrole',    key:'staffrole',  label:'Lesson 7: The role of staff',mode:'whole' },
+    { sel:'#quiz',         key:'quiz',       label:'Lesson 8: Final check',         mode:'whole' },
+    { sel:'#practice',     key:'practice',   label:'Lesson 9: Principle to practice', mode:'whole' },
     { sel:'#learn',        key:'learn',      label:'Resources',                     mode:'whole', extras:['footer'] }
   ];
   /* pages whose activity is tracked; the page key is the progress key */

@@ -2,7 +2,7 @@
 
 A self-paced staff training from People, Culture and Belonging, built from
 the *Free Expression at Vanderbilt: Draft Outline* (proposed PCB online staff
-training). Six lessons, about twenty minutes, one idea per page, with a
+training). Nine lessons, about twenty minutes, one idea per page, with a
 Listen button on every page. Built on the **Vanderbilt Voyage Online** engine
 (`FuturesLearningHub/Voyage_Online`) in the Vanderbilt brand, so it looks and behaves
 like Voyage.
@@ -23,6 +23,14 @@ Vanderbilt: Draft Outline*. No examples are invented. Wrong answer choices
 are built from the outline's own lists (for example, a time rule offered as
 the answer to a manner question) or from its myths. The only original words
 are headlines, activity instructions, and wrong-answer distractors.
+
+### Reviewer edits, 2026-12-02 (applied)
+
+Lesson 2 is "Three essential practices": open forums, civil discourse, and
+institutional neutrality (heading, blurb, and voiceover). Lessons are now
+numbered one per page, 1 to 9 (rails, pager labels, cover "9 lessons"), and
+the What you will learn labels use the lesson titles and numbers each
+objective maps to (Lessons 1, 2, 3, 5, 7, 9). The lesson rail fills in ninths.
 
 ### Reviewer edits, 2026-12-01 (applied)
 

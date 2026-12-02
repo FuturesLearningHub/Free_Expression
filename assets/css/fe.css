@@ -254,3 +254,7 @@
 .fe-history a{ color:var(--link); text-decoration:underline; text-underline-offset:3px; }
 .fe-history cite{ font-style:italic; }
 #momentList button[aria-expanded="true"]{ border-radius:var(--r) var(--r) 0 0; }
+
+/* nine lessons: the rail fills in ninths */
+.v-rail::before{ background:linear-gradient(90deg, var(--eyebrow) calc(var(--l,0) * 11.111%), rgba(255,255,255,.14) 0); }
+.v-rail[data-lesson="7"]{ --l:7; } .v-rail[data-lesson="8"]{ --l:8; } .v-rail[data-lesson="9"]{ --l:9; }
