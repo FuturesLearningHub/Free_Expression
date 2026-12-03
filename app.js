@@ -453,7 +453,7 @@ function buildScenario(el){
     tried[i] = 1;
     $$('button[data-o]', el).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     if(o.best) b.classList.add('best-pick');
-    out.innerHTML = '<span class="vtag' + (o.best ? ' best' : '') + '">' + (o.best ? 'Vanderbilt’s approach' : 'Not quite') + '</span><p>' + esc(o.out) + '</p>' +
+    out.innerHTML = '<span class="vtag' + (o.best ? ' best' : '') + '">' + (o.best ? 'Vanderbilt’s approach' : 'Incorrect') + '</span><p>' + esc(o.out) + '</p>' +
       (!o.best ? '<p class="scn-again hinttxt">Try another answer.</p>' : '');
     out.classList.add('show');
   });
@@ -567,7 +567,7 @@ var MYTHS = [
 var QUIZ = [
   { seg:'Free expression', q:'When Vanderbilt protects someone’s ability to express an idea, that means...', opts:['Vanderbilt agrees with the idea', 'Vanderbilt is protecting the expression, not endorsing it', 'Staff must agree with the idea'], a:1, x:'Protecting someone’s ability to express an idea does not constitute endorsement of that idea.' },
   { seg:'Civil discourse', q:'Civil discourse means...', opts:['Everyone has to be polite or agree', 'Effective, respectful dialogue across difference, which can involve deep and vigorous disagreement', 'Avoiding difficult topics'], a:1, x:'Civil discourse can involve deep and vigorous disagreement. The goal is constructive engagement, not the absence of conflict.' },
-  { seg:'Time, place, and manner', q:'Which of these is a limit on manner?', opts:['Expression may not exceed 7.5 hours', 'Expression cannot prevent an audience from hearing or seeing a speaker', 'Expression cannot occur in research laboratories'], a:1, x:'Expression cannot prevent an audience from hearing or seeing a speaker. The other two are limits on time and place.' },
+  { seg:'Time, place, and manner', q:'Which statement best describes Vanderbilt’s time, place, and manner rules?', opts:['They are suggestions that organizers may choose to follow', 'They are reasonable limits on when, where, and how expression occurs, which the university maintains and enforces', 'They let the university limit expression it finds controversial'], a:1, x:'Free expression and reasonable rules about conduct can and do coexist. Vanderbilt maintains reasonable time, place, and manner rules that protect the university’s educational mission and the rights of others, whatever the viewpoint being expressed.' },
   { seg:'Time, place, and manner', q:'Where can demonstrations and protests not occur?', opts:['Classrooms while classes are occurring', 'Anywhere a message is controversial', 'Any outdoor space on campus'], a:0, x:'Classrooms or meeting spaces while classes or private meetings are occurring are among the places listed. The message never decides the place.' },
   { seg:'Staff role', q:'Students ask a staff member to cancel an event because the speaker’s views are offensive. Which response best reflects Vanderbilt’s approach?', opts:['Cancel the event if enough students object', 'Explain that disagreement or offense alone does not determine whether expression may occur, and discuss opportunities for dialogue or counterexpression', 'Tell the students they should not object to invited speakers'], a:1, x:'Expression does not lose protection simply because it is controversial, unpopular, disagreeable, or offensive. Vanderbilt encourages discussion, debate, and dialogue in response to opposing ideas.' }
 ];
@@ -664,7 +664,7 @@ function buildPrint(){
     ['Three principles', 'Free expression, open forums, and civil discourse. Protecting expression is not the same as endorsing expression.'],
     ['Institutional neutrality', 'In your staff role, abide by institutional neutrality.'],
     ['Staff should model', 'Curiosity over assumption, questions over declarations when facilitating dialogue, rigorous, respectful debate over avoidance of difficult topics, consistency in applying university rules, de-escalation over confrontation, and respect for expression while maintaining appropriate boundaries on conduct.'],
-    ['Time, place, and manner', 'Vanderbilt protects demonstrations, protests, counterprotests, and dissent while maintaining reasonable time, place, and manner rules that protect the university’s educational mission and the rights of others.'],
+    ['Time, place, and manner', 'Free expression and reasonable rules about conduct can and do coexist. Vanderbilt ensures students have the opportunity to demonstrate, protest, and counterprotest while maintaining reasonable time, place, and manner rules (on where, when, and how expression can occur) that protect the university’s educational mission and the rights of others.'],
     ['The staff role', 'Focus on conduct, not viewpoint. Know the appropriate contact, follow the direction of designated university officials, and avoid unnecessary escalation.']
   ];
   html += '<section class="ps-recap"><h2>What the course covered</h2><ol>' + RECAP.map(function(r, i){ return '<li><span class="ps-n">' + (i + 1) + '</span><span><b>' + esc(r[0]) + '.</b> ' + esc(r[1]) + '</span></li>'; }).join('') + '</ol></section>';

@@ -24,6 +24,21 @@ are built from the outline's own lists (for example, a time rule offered as
 the answer to a manner question) or from its myths. The only original words
 are headlines, activity instructions, and wrong-answer distractors.
 
+### DR edits to the VO transcript, 2026-12-03 (applied)
+
+Cover: "when the members of its community can encounter...". Objectives
+voiceover: "cultivating and supporting an environment where this mission can
+be realized". Lesson 1: "culture and educational mission"; Chancellor Heard
+"defended students' invitation of controversial speakers" (on screen and in
+the voiceover). Lesson 5 (time, place, and manner): "can and do coexist" and
+the new example sentence, on screen, in the voiceover, and in the print
+summary. Lesson 7 voiceover drops "or personally adjudicate protests" and says
+"students' expressive activity". Scenario wrong answers are labeled
+"Incorrect". The final check's time, place, and manner question now tests
+that Vanderbilt maintains and enforces these rules, not the time / place /
+manner distinction. Lesson 9 adds a line on Dialogue Vanderbilt and its
+team's guidance and training (wording to confirm with Dialogue Vanderbilt).
+
 ### Reviewer edits, 2026-12-02 (applied)
 
 Lesson 2 is "Three essential practices": open forums, civil discourse, and
