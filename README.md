@@ -24,6 +24,20 @@ are built from the outline's own lists (for example, a time rule offered as
 the answer to a manner question) or from its myths. The only original words
 are headlines, activity instructions, and wrong-answer distractors.
 
+### Leadership review, 2026-12-04 (applied)
+
+From *Free Expression Training: Leadership Review* (Darren Reisberg's
+column): every wrong-answer prompt says "Incorrect"; What you will learn drops
+the lesson labels under the six objectives, and objective 2 is "Distinguish
+among open forums, civil discourse, and institutional neutrality" (the
+voiceover keeps the wording the sheet gave); Lesson 1 adds Chancellor Alexander
+Heard's quote; the Institutional Neutrality tab and glossary use the new
+definition and staff note; Lesson 3 opens with "Whatever your role at
+Vanderbilt..." (on screen, and replacing the first voiceover sentence); final
+check question 3 is the sheet's demonstrations and protests question with its
+own right and wrong feedback; the Dialogue Vanderbilt resource card uses the
+team's wording and email, and the Lesson 9 line points to that email.
+
 ### DR edits to the VO transcript, 2026-12-03 (applied)
 
 Cover: "when the members of its community can encounter...". Objectives

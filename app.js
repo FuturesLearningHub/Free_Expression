@@ -344,7 +344,7 @@ var TABSETS = {
       listH:'Habits staff can model',
       q:'Which of these does civil discourse require?', opts:['Reaching consensus', 'Avoiding difficult topics', 'None of these; it is a way to engage disagreement productively'], a:2,
       x:'Civil discourse does not require agreement, avoiding difficult topics, suppressing strongly held views, pretending differences do not exist, or reaching consensus.' },
-    { name:'Institutional Neutrality', lead:'Vanderbilt’s leadership refrains from publicly taking positions on political or social matters unless they directly affect the university’s core purpose of transformative education and pathbreaking research.', list:[],
+    { name:'Institutional Neutrality', lead:'Institutional neutrality is the university’s commitment to refrain from political statements or actions on issues not directly related to the university’s ability to operate. As university staff, it’s important to remember that any statements or political expression while performing your duties can reasonably be perceived as representing the university.', list:[],
       takeH:'In your staff role', take:'Abide by institutional neutrality.',
       more:'You can review this concept in more detail in the Institutional Neutrality Essentials course.', moreLink:'neutralityCourse' }
   ]},
@@ -402,7 +402,7 @@ function buildTabs(box){
     $$('button', q.querySelector('.dq-opts')).forEach(function(x){ x.disabled = true; x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); if(+x.getAttribute('data-o') === it.a) x.classList.add('is-answer'); });
     q.classList.add(ok ? 'right' : 'wrong');
     var nxt = -1; for(var j = 1; j < n; j++){ var c = (i + j) % n; if(!answered[c] && c !== i){ nxt = c; break; } }
-    q.querySelector('.dq-x').innerHTML = '<b>' + (ok ? 'Right. ' : 'Not quite. The answer is: ' + esc(it.opts[it.a]) + '. ') + '</b>' + esc(it.x) + (nxt > -1 ? ' Now open ' + esc(T.tabs[nxt].name) + '.' : '');
+    q.querySelector('.dq-x').innerHTML = '<b>' + (ok ? 'Right. ' : 'Incorrect. The answer is: ' + esc(it.opts[it.a]) + '. ') + '</b>' + esc(it.x) + (nxt > -1 ? ' Now open ' + esc(T.tabs[nxt].name) + '.' : '');
     answered[i] = 1; tabs[i].classList.add('done');
     paint();
   });
@@ -514,7 +514,7 @@ function buildDrill(el){
     var ok = oi === it.a;
     $$('button[data-o]', q).forEach(function(x){ x.disabled = true; x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); if(parseInt(x.getAttribute('data-o'), 10) === it.a) x.classList.add('is-answer'); });
     q.classList.add(ok ? 'right' : 'wrong');
-    q.querySelector('.dq-x').innerHTML = '<b>' + (ok ? 'Right. ' : 'Not quite. The answer is ' + esc(opts[it.a]) + '. ') + '</b>' + esc(it.x);
+    q.querySelector('.dq-x').innerHTML = '<b>' + (ok ? 'Right. ' : 'Incorrect. The answer is ' + esc(opts[it.a]) + '. ') + '</b>' + esc(it.x);
     var nb = q.querySelector('button[data-next]'); if(nb){ nb.hidden = false; nb.focus({ preventScroll:true }); }
     done[i] = ok ? 1 : 2; if(ok) right++;
     var n = Object.keys(done).length;
@@ -567,7 +567,10 @@ var MYTHS = [
 var QUIZ = [
   { seg:'Free expression', q:'When Vanderbilt protects someone’s ability to express an idea, that means...', opts:['Vanderbilt agrees with the idea', 'Vanderbilt is protecting the expression, not endorsing it', 'Staff must agree with the idea'], a:1, x:'Protecting someone’s ability to express an idea does not constitute endorsement of that idea.' },
   { seg:'Civil discourse', q:'Civil discourse means...', opts:['Everyone has to be polite or agree', 'Effective, respectful dialogue across difference, which can involve deep and vigorous disagreement', 'Avoiding difficult topics'], a:1, x:'Civil discourse can involve deep and vigorous disagreement. The goal is constructive engagement, not the absence of conflict.' },
-  { seg:'Time, place, and manner', q:'Which statement best describes Vanderbilt’s time, place, and manner rules?', opts:['They are suggestions that organizers may choose to follow', 'They are reasonable limits on when, where, and how expression occurs, which the university maintains and enforces', 'They let the university limit expression it finds controversial'], a:1, x:'Free expression and reasonable rules about conduct can and do coexist. Vanderbilt maintains reasonable time, place, and manner rules that protect the university’s educational mission and the rights of others, whatever the viewpoint being expressed.' },
+  { seg:'Time, place, and manner', q:'Which statement best describes Vanderbilt’s policy on demonstrations and protests?', opts:['Student organizations may hold demonstrations or protests wherever and whenever they choose.', 'Vanderbilt supports freedom of expression while requiring demonstrations and protests to comply with established time, place, and manner limitations.', 'Time, place, and manner limitations do not apply when a student organization believes its message is urgent.'], a:1,
+    x:'Vanderbilt’s policy sets forth clear time, place, and manner limitations for demonstrations and protests, and the university enforces the policy when those limitations are violated.',
+    xr:'Vanderbilt’s policy sets forth clear time, place, and manner limitations for demonstrations and protests, and the university enforces the policy when those limitations are violated.',
+    xw:'Vanderbilt’s time, place, and manner limitations are part of university policy and are enforced when violations occur.' },
   { seg:'Time, place, and manner', q:'Where can demonstrations and protests not occur?', opts:['Classrooms while classes are occurring', 'Anywhere a message is controversial', 'Any outdoor space on campus'], a:0, x:'Classrooms or meeting spaces while classes or private meetings are occurring are among the places listed. The message never decides the place.' },
   { seg:'Staff role', q:'Students ask a staff member to cancel an event because the speaker’s views are offensive. Which response best reflects Vanderbilt’s approach?', opts:['Cancel the event if enough students object', 'Explain that disagreement or offense alone does not determine whether expression may occur, and discuss opportunities for dialogue or counterexpression', 'Tell the students they should not object to invited speakers'], a:1, x:'Expression does not lose protection simply because it is controversial, unpopular, disagreeable, or offensive. Vanderbilt encourages discussion, debate, and dialogue in response to opposing ideas.' }
 ];
@@ -602,7 +605,7 @@ var QUIZ = [
     var ok = oi === it.a;
     $$('button[data-o]', q).forEach(function(x){ x.disabled = true; x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); if(parseInt(x.getAttribute('data-o'), 10) === it.a) x.classList.add('is-answer'); });
     q.classList.add(ok ? 'right' : 'wrong');
-    q.querySelector('.kq-x').innerHTML = '<b>' + (ok ? 'Right. ' : 'Not quite. The answer is: ' + esc(it.opts[it.a]) + '. ') + '</b>' + esc(it.x);
+    q.querySelector('.kq-x').innerHTML = '<b>' + (ok ? (it.xr ? 'Correct. ' : 'Right. ') : (it.xw ? 'Incorrect. ' : 'Incorrect. The answer is: ' + esc(it.opts[it.a]) + '. ')) + '</b>' + esc(ok ? (it.xr || it.x) : (it.xw || it.x));
     if(!answered[i]){ answered[i] = 1; if(ok) score++; }
     if(status) status.textContent = Object.keys(answered).length + ' of ' + QUIZ.length + ' answered.';
   });

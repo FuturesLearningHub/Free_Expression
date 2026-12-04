@@ -258,3 +258,9 @@
 /* nine lessons: the rail fills in ninths */
 .v-rail::before{ background:linear-gradient(90deg, var(--eyebrow) calc(var(--l,0) * 11.111%), rgba(255,255,255,.14) 0); }
 .v-rail[data-lesson="7"]{ --l:7; } .v-rail[data-lesson="8"]{ --l:8; } .v-rail[data-lesson="9"]{ --l:9; }
+
+/* Lesson 1: Chancellor Heard's words */
+.fe-heard{ margin:clamp(12px,2vh,18px) 0 0; padding:12px 16px; border-left:3px solid var(--eyebrow); background:var(--card); border-radius:0 var(--r) var(--r) 0; }
+.fe-heard blockquote{ margin:0; }
+.fe-heard p{ margin:0; font-family:var(--serif); font-style:italic; font-size:1.02rem; line-height:1.45; color:var(--tx); }
+.fe-heard figcaption{ margin-top:6px; font-family:var(--cond); font-weight:700; font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; color:var(--eyebrow); }

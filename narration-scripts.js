@@ -13,7 +13,7 @@ window.FE_NARR = {
 
   'principles/1': 'Free expression is the freedom to express, examine, question, and challenge ideas, including ideas that others may find disagreeable or offensive. Remember one key concept: protecting expression is not the same as endorsing expression. Free expression is supported by three essential practices: open forums, civil discourse, and institutional neutrality. Open each one and answer its question.',
 
-  'role/1': 'Staff play an essential role in creating and maintaining the conditions in which students’ learning, teaching, research, inquiry, and exchange of ideas can flourish. Our responsibility is to help maintain an environment where students and faculty can ask difficult questions, encounter unfamiliar ideas, express disagreement, challenge arguments, and engage one another with dignity and respect. Staff should model curiosity over assumption, questions over declarations when facilitating dialogue, rigorous, respectful debate over avoidance of difficult topics, consistency in applying university rules, de-escalation over confrontation, and respect for expression while maintaining appropriate boundaries on conduct.',
+  'role/1': 'Whatever your role at Vanderbilt, we all play a part in sustaining an environment where learning, teaching, research, inquiry, and the exchange of ideas can flourish. As Vanderbilt staff, we represent the university’s values through the ways we engage with and support our community. Our responsibility is to help maintain an environment where students and faculty can ask difficult questions, encounter unfamiliar ideas, express disagreement, challenge arguments, and engage one another with dignity and respect. Staff should model curiosity over assumption, questions over declarations when facilitating dialogue, rigorous, respectful debate over avoidance of difficult topics, consistency in applying university rules, de-escalation over confrontation, and respect for expression while maintaining appropriate boundaries on conduct.',
 
   'myths/1': 'Here are five common misconceptions about free expression. For each one, decide whether you agree or disagree, then flip the card to see what is true.',
 
@@ -25,7 +25,7 @@ window.FE_NARR = {
 
   'quiz/1': 'Final check. Five questions, one at a time, with an explanation after each. Four of five finishes the check, and you can retake it.',
 
-  'practice/1': 'Describe one way you can model or strengthen Vanderbilt’s commitment to free expression and civil discourse in your role. Pick the question that fits your work best, then write your move. Dialogue Vanderbilt fosters free expression and civil discourse across campus, and its team can offer guidance and training for your area.',
+  'practice/1': 'Describe one way you can model or strengthen Vanderbilt’s commitment to free expression and civil discourse in your role. Pick the question that fits your work best, then write your move. The Dialogue Vanderbilt team offers guidance, training, and programming to help foster meaningful dialogue. To request guidance or training for your team, contact Dialogue Vanderbilt.',
 
   'learn/1': 'Free expression at Vanderbilt is not simply a policy to know. It is a culture the university community has a responsibility to sustain. For staff, that means helping create an environment where students can encounter ideas, ask difficult questions, disagree, listen, test arguments, and develop their own conclusions, while ensuring that others can continue to learn, speak, participate, and access university programs.'
 };
