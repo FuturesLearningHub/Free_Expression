@@ -18,7 +18,7 @@ window.FE_CONFIG = {
     useOfSpace: 'https://studenthandbook.vanderbilt.edu/node/954',
     noise: 'https://studenthandbook.vanderbilt.edu/excessive-noise-amplified-sound',
     installations: 'https://studenthandbook.vanderbilt.edu/node/954',
-    principles: 'https://www.vanderbilt.edu/principles/statement-of-principles/',
+    principles: 'https://www.vanderbilt.edu/declaration/',
     creed: 'https://studenthandbook.vanderbilt.edu/the-vanderbilt-community-creed',
     dialogue: 'https://www.vanderbilt.edu/dialogue-vanderbilt/',
     /* Institutional Neutrality Essentials (Oracle Learning); Lesson 2's neutrality tab links to it */

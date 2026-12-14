@@ -181,8 +181,8 @@ if(narr.auto) window.setTimeout(narrPlay, 600);
 
 /* ══════════ PROGRESS ══════════ */
 var SECTIONS = [
-  { k:'why',        no:'01', name:'Why free expression matters', how:'Open the history and answer the check' },
-  { k:'principles', no:'02', name:'Open forums, civil discourse, and neutrality', how:'Open all three and answer each question' },
+  { k:'why',        no:'01', name:'Why free expression matters', how:'Open the history and answer the question' },
+  { k:'principles', no:'02', name:'Institutional neutrality, civil discourse, and open forums', how:'Open all three and answer each question' },
   { k:'role',       no:'03', name:'Our responsibility as staff', how:'Pick what staff should model' },
   { k:'myths',      no:'04', name:'Common misconceptions',       how:'Agree or disagree with all five' },
   { k:'tpm',        no:'05', name:'Time, place, and manner',     how:'Open time, place, and manner' },
@@ -334,19 +334,19 @@ document.addEventListener('fe:drilldone', function(e){ if(e.detail === 'why'){ w
 
 /* ══════════ tabs with one check each: the three principles, and time / place / manner ══════════ */
 var TABSETS = {
-  principles: { prog:'principles', label:'Open forums, civil discourse, and institutional neutrality', tabs:[
-    { name:'Open Forums', lead:'Spaces and opportunities in which different ideas and perspectives can be presented, questioned, debated, and tested. Open forums can include:', list:[
-        'Classroom conversations', 'Lectures and speaker programs', 'Debates', 'Student organization events', 'Dialogue programs', 'Public forums', 'Peaceful demonstrations and counterexpression', 'Informal conversations across difference'],
-      q:'Which of these can be an open forum?', opts:['Only lectures and formal debates', 'Only events planned in advance', 'Classroom conversations, peaceful demonstrations, and informal conversations across difference, among others'], a:2,
-      x:'Open forums include classroom conversations, lectures and speaker programs, debates, student organization events, dialogue programs, public forums, peaceful demonstrations and counterexpression, and informal conversations across difference.' },
+  principles: { prog:'principles', label:'Institutional neutrality, civil discourse, and open forums', tabs:[
+    { name:'Institutional Neutrality', lead:'Institutional neutrality is the university’s commitment to refrain from political statements or actions on issues not directly related to the university’s ability to operate. As university staff, it’s important to remember that any statements or political expression while performing your duties can reasonably be perceived as representing the university.', list:[],
+      takeH:'In your staff role', take:'Abide by institutional neutrality.',
+      more:'You can review this concept in more detail in the Institutional Neutrality Essentials course.', moreLink:'neutralityCourse' },
     { name:'Civil Discourse', lead:'Effective, respectful dialogue across difference. It provides a way to engage disagreement productively. Civil discourse does not require agreement, avoiding difficult topics, suppressing strongly held views, pretending differences do not exist, or reaching consensus.', list:[
         'Ask before assuming.', 'Listen to understand before responding.', 'Separate a person from an argument.', 'Ask questions that test ideas rather than attack people.', 'Use evidence and reasoning.', 'Acknowledge uncertainty.', 'Be willing to revise your own assumptions.', 'Make room for disagreement.', 'Remember that another person may have information or insight you do not.'],
       listH:'Habits staff can model',
       q:'Which of these does civil discourse require?', opts:['Reaching consensus', 'Avoiding difficult topics', 'None of these; it is a way to engage disagreement productively'], a:2,
       x:'Civil discourse does not require agreement, avoiding difficult topics, suppressing strongly held views, pretending differences do not exist, or reaching consensus.' },
-    { name:'Institutional Neutrality', lead:'Institutional neutrality is the university’s commitment to refrain from political statements or actions on issues not directly related to the university’s ability to operate. As university staff, it’s important to remember that any statements or political expression while performing your duties can reasonably be perceived as representing the university.', list:[],
-      takeH:'In your staff role', take:'Abide by institutional neutrality.',
-      more:'You can review this concept in more detail in the Institutional Neutrality Essentials course.', moreLink:'neutralityCourse' }
+    { name:'Open Forums', lead:'Spaces and opportunities in which different ideas and perspectives can be presented, questioned, debated, and tested. Open forums can include:', list:[
+        'Classroom conversations', 'Lectures and speaker programs', 'Debates', 'Student organization events', 'Dialogue programs', 'Public forums', 'Peaceful demonstrations and counterexpression', 'Informal conversations across difference'],
+      q:'Which of these can be an open forum?', opts:['Only lectures and formal debates', 'Only events planned in advance', 'Classroom conversations, peaceful demonstrations, and informal conversations across difference, among others'], a:2,
+      x:'Open forums include classroom conversations, lectures and speaker programs, debates, student organization events, dialogue programs, public forums, peaceful demonstrations and counterexpression, and informal conversations across difference.' }
   ]},
   tpm: { prog:'tpm', label:'Time, place, and manner', tabs:[
     { name:'Time', lead:'Expression may be subject to reasonable limits on when and for how long it occurs.', listH:'Under Vanderbilt’s Freedom of Expression policy:', list:[
@@ -412,7 +412,7 @@ function buildTabs(box){
     if(e.key === 'ArrowRight') k = (i + 1) % n; else if(e.key === 'ArrowLeft') k = (i + n - 1) % n; else if(e.key === 'Home') k = 0; else if(e.key === 'End') k = n - 1;
     if(k === null) return; e.preventDefault(); e.stopPropagation(); sel(k, true);
   });
-  if(!hasQ){ answered[0] = 1; tabs[0].classList.add('done'); }
+  if(!T.tabs[0].q){ answered[0] = 1; tabs[0].classList.add('done'); }
   paint();
 }
 $$('[data-tabs]').forEach(buildTabs);
@@ -487,7 +487,7 @@ $$('[data-calls]').forEach(buildCalls);
 /* ══════════ drills: one card at a time, feedback after each ══════════ */
 var DRILLS = {
   why: { prog:null, verb:'answered', items:[
-    { s:'The university’s commitment is...', opts:['To allow disagreement', 'To maintain an environment in which disagreement and intellectual exploration can occur', 'To ensure every conversation is comfortable'], a:1, x:'The university’s commitment is not merely to allow disagreement, but to maintain an environment in which disagreement and intellectual exploration can occur.' }
+    { s:'The university’s commitment is...', opts:['To limit disagreement to approved settings', 'To maintain an environment in which disagreement and intellectual exploration can occur', 'To make sure no one hears ideas they find offensive'], a:1, x:'The university’s commitment is not merely to allow disagreement, but to maintain an environment in which disagreement and intellectual exploration can occur.' }
   ]},
   role: { prog:'role', verb:'decided', items:[
     { s:'Staff should model...', opts:['Assumption', 'Curiosity'], a:1, x:'Curiosity over assumption.' },
@@ -530,7 +530,7 @@ var MYTHS = [
   { m:'“If Vanderbilt allows someone to say something, Vanderbilt agrees with it.”', r:'Protecting someone’s ability to express an idea does not constitute endorsement of that idea.' },
   { m:'“Free expression means people can say or do anything they want anywhere on campus.”', r:'Free expression is broad, but it is not unlimited. Vanderbilt maintains policies governing the time, place, and manner of demonstrations and protests so expression can occur while university activities, safety, access, and the rights of others are protected.' },
   { m:'“Civil discourse means everyone has to be polite or agree.”', r:'Civil discourse can involve deep and vigorous disagreement. The goal is constructive engagement, not the absence of conflict.' },
-  { m:'“If speech is offensive, Vanderbilt should stop it.”', r:'Expression does not lose protection simply because it is controversial, unpopular, disagreeable, or offensive. Vanderbilt encourages discussion, debate, and dialogue in response to opposing ideas.' },
+  { m:'“If speech is offensive, Vanderbilt must stop it.”', r:'Expression does not lose protection simply because it is controversial, unpopular, disagreeable, or offensive. Vanderbilt encourages discussion, debate, and dialogue in response to opposing ideas.' },
   { m:'“Free expression means protesters can prevent a speaker from being heard.”', r:'Protest and counterexpression are valued forms of expression, but protesters must also respect the rights of others to access an event, hear and see a speaker, and participate in university activities.' }
 ];
 (function(){
@@ -675,7 +675,7 @@ function buildPrint(){
   html += '<section><h2>My next move</h2>' + (pick !== null ? '<p class="ps-sub">' + esc(CONSIDER[+pick] || '') + '</p>' : '') + '<p class="ps-write">' + (move ? esc(move) : '<span class="ps-empty">Not written yet. Lesson 6, from principle to practice.</span>') + '</p>' +
     (forum ? '<h3>Where we create opportunities to encounter different perspectives</h3><p class="ps-write">' + esc(forum) + '</p>' : '') + '</section>';
   html += '<section><h2>My office’s contact</h2><p class="ps-write">Contact: ______________________ &nbsp; Phone: ______________</p></section>';
-  html += '<section><h2>Keep these close</h2><table class="ps-table"><tbody>' + [['Freedom of Expression Policy', L.freedomOfExpression], ['Use of University Space', L.useOfSpace], ['Statement of Principles', L.principles], ['Community Creed', L.creed], ['Dialogue Vanderbilt', L.dialogue]].map(function(r){ return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1] || '') + '</td></tr>'; }).join('') + '</tbody></table><p class="ps-foot">A culture to sustain.</p></section>';
+  html += '<section><h2>Keep these close</h2><table class="ps-table"><tbody>' + [['Freedom of Expression Policy', L.freedomOfExpression], ['Use of University Space', L.useOfSpace], ['The University and Its Purpose: A Declaration of First Principles', L.principles], ['Community Creed', L.creed], ['Dialogue Vanderbilt', L.dialogue]].map(function(r){ return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1] || '') + '</td></tr>'; }).join('') + '</tbody></table><p class="ps-foot">A culture to sustain.</p></section>';
   sheet.innerHTML = html;
 }
 window.addEventListener('beforeprint', buildPrint);

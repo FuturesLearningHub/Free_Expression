@@ -24,6 +24,17 @@ are built from the outline's own lists (for example, a time rule offered as
 the answer to a manner question) or from its myths. The only original words
 are headlines, activity instructions, and wrong-answer distractors.
 
+### Leadership review, round 2, 2026-12-14 (applied)
+
+From the second *Leadership Review* sheet: Lesson 1 says "commitment to a
+campus culture of free expression" (on screen and voiceover), asks learners
+to "answer the question", and its check's wrong answers no longer overlap the
+right one; Lesson 2 and objective 2 lead with institutional neutrality, then
+civil discourse, then open forums (tabs reordered; the neutrality tab, which
+has no question, counts as opened on arrival); misconception 4 says "must stop
+it"; Resources lists *The University and Its Purpose: A Declaration of First
+Principles* in place of the Statement of Principles (`links.principles`).
+
 ### Leadership review, 2026-12-04 (applied)
 
 From *Free Expression Training: Leadership Review* (Darren Reisberg's
