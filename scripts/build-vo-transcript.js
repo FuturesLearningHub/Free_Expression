@@ -28,11 +28,11 @@ const PAGES = [
   ['why','Lesson 1','Why free expression matters at Vanderbilt'], ['principles','Lesson 2','Three essential practices'],
   ['role','Lesson 3','Our responsibility as staff'], ['myths','Lesson 4','Five common misconceptions'],
   ['tpm','Lesson 5','Time, place, and manner'], ['context','Lesson 6','Relevant policies'],
-  ['staffrole','Lesson 7','The role of staff'], ['quiz','Lesson 8','Final check'],
-  ['practice','Lesson 9','Your next move'], ['learn','Resources','A culture to sustain'] ];
+  ['staffrole','Lesson 7','The role of staff'],
+  ['practice','Lesson 8','Your next move'], ['learn','Resources','A culture to sustain'] ];
 let words = 0, qs = 0;
 PAGES.forEach(([k, lesson, title], pi) => {
-  body.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: pi > 0 && ['why','quiz'].includes(k), children: [run((pi + 1) + '.  ' + title, { size: 28, bold: true })] }));
+  body.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: pi > 0 && ['why','staffrole'].includes(k), children: [run((pi + 1) + '.  ' + title, { size: 28, bold: true })] }));
   body.push(para([run(lesson, { size: 17, color: GREY })], { after: 60 }));
   label('Voiceover'); body.push(label('Voiceover'));
   const t = N[k + '/1']; words += t.split(/\s+/).length; body.push(para(t));
@@ -44,8 +44,8 @@ PAGES.forEach(([k, lesson, title], pi) => {
     body.push(para([run('Learners choose Agree or Disagree; either choice flips the card and shows the same text. There is no right or wrong feedback.', { it: true, color: GREY })]));
     MYTHS.forEach((m, i) => { body.push(para([run('Misconception ' + (i + 1) + ': ', { bold: true }), run(m.m)], { before: 100, after: 40, keepNext: true })); body.push(para([run('Card back: ', { bold: true, color: GOLD }), run(m.r)], { indent: 360, after: 100 })); });
   }); }
-  if(k === 'tpm'){ act.push(() => body.push(para([run('No questions on this page. Learners open the Time, Place, and Manner tabs.', { it: true, color: GREY })]))); }
-  if(k === 'context'){ act.push(() => body.push(para([run('No questions on this page. Learners open the four related policies.', { it: true, color: GREY })]))); }
+  if(k === 'tpm'){ act.push(() => body.push(para([run('No questions on this page. The Time, Place, and Manner tabs are optional to open; the lesson counts as done when the learner reaches it.', { it: true, color: GREY })]))); }
+  if(k === 'context'){ act.push(() => body.push(para([run('No questions on this page. All four related policies are shown with their links; the lesson counts as done when the learner reaches it.', { it: true, color: GREY })]))); }
   if(k === 'staffrole'){ act.push(() => ['ev1','ev2','ev3'].forEach((id, i) => { const sc = SCEN[id]; qs++;
     body.push(para([run(sc.h.replace(' · ', ': '), { bold: true, color: GOLD })], { before: 120, after: 40, keepNext: true }));
     body.push(para([run(sc.s, { bold: true })], { after: 60, keepNext: true }));
@@ -54,18 +54,19 @@ PAGES.forEach(([k, lesson, title], pi) => {
       body.push(para(o.best ? [run('Feedback (Vanderbilt\u2019s approach): ', { bold: true, color: GREEN }), run(o.out)] : [run('Feedback (Incorrect): ', { bold: true, color: RED }), run(o.out + ' Try another answer.')], { indent: 720, after: 80, keepNext: oi < sc.opts.length - 1 }));
     });
   })); }
-  if(k === 'quiz'){ act.push(() => {
-    body.push(para([run('Five questions, one at a time. Four of five to pass.', { it: true, color: GREY })]));
+  if(k === 'staffrole'){ act.push(() => {
+    body.push(para([run('Final check', { bold: true, color: GOLD, size: 24 })], { before: 200, after: 40, keepNext: true }));
+    body.push(para([run('Four questions, one at a time, after the scenarios. Three of four to pass.', { it: true, color: GREY })]));
     QUIZ.forEach((it, i) => { qs++; colonQ(it.q, it, i + 1); });
     body.push(para([run('Score messages', { bold: true, color: GOLD })], { before: 120, after: 40, keepNext: true }));
-    [['5 of 5', 'Perfect score. Turn the page and put it into practice.'], ['4 of 5', 'Well done. Reread the explanation under the one you missed, then turn the page.'], ['3 or fewer', 'Almost there. Four of five finishes the check. Each question names the lesson to revisit; then retake it.']]
+    [['4 of 4', 'Perfect score. Turn the page and put it into practice.'], ['3 of 4', 'Well done. Reread the explanation under the one you missed, then turn the page.'], ['2 or fewer', 'Almost there. Three of four finishes the check. Each question names the lesson to revisit; then retake it.']]
       .forEach(([s, m]) => body.push(para([run(s + ': ', { bold: true }), run(m)], { indent: 360, after: 40 })));
   }); }
   if(k === 'practice'){ act.push(() => {
     body.push(para([run('Reflection prompts. Learners pick one and write their move; there is no right or wrong feedback.', { it: true, color: GREY })]));
     CONSIDER.forEach(c => body.push(para(c, { num: 'b', after: 40 })));
   }); }
-  if(act.length){ body.push(label(['why','principles','role','staffrole','quiz'].includes(k) ? 'Questions and feedback' : 'On screen')); act.forEach(f => f()); }
+  if(act.length){ body.push(label(['why','principles','role','staffrole'].includes(k) ? 'Questions and feedback' : 'On screen')); act.forEach(f => f()); }
 });
 const doc = new Document({
   styles: { default: { document: { run: { font: F, size: 21 } } },

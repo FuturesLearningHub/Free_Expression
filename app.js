@@ -181,15 +181,14 @@ if(narr.auto) window.setTimeout(narrPlay, 600);
 
 /* ══════════ PROGRESS ══════════ */
 var SECTIONS = [
-  { k:'why',        no:'01', name:'Why free expression matters', how:'Open the history and answer the question' },
+  { k:'why',        no:'01', name:'Why free expression matters', how:'Read the history and answer the question' },
   { k:'principles', no:'02', name:'Institutional neutrality, civil discourse, and open forums', how:'Open all three and answer each question' },
   { k:'role',       no:'03', name:'Our responsibility as staff', how:'Pick what staff should model' },
   { k:'myths',      no:'04', name:'Common misconceptions',       how:'Agree or disagree with all five' },
-  { k:'tpm',        no:'05', name:'Time, place, and manner',     how:'Open time, place, and manner' },
-  { k:'context',    no:'06', name:'Relevant policies',           how:'Open all four policies' },
-  { k:'staffrole',  no:'07', name:'The role of staff',           how:'Answer all three scenarios' },
-  { k:'quiz',       no:'08', name:'Final check',                 how:'Score 4 of 5' },
-  { k:'practice',   no:'09', name:'From principle to practice',  how:'Pick a question and commit to your next move' }
+  { k:'tpm',        no:'05', name:'Time, place, and manner',     how:'Explore time, place, and manner' },
+  { k:'context',    no:'06', name:'Relevant policies',           how:'Review the four policies' },
+  { k:'staffrole',  no:'07', name:'The role of staff',           how:'Finish three scenarios and score 3 of 4' },
+  { k:'practice',   no:'08', name:'From principle to practice',  how:'Pick a question and commit to your next move' }
 ];
 function progIs(k){ return get('p-' + k) === '1'; }
 function progWrite(k, v){ set('p-' + k, v ? '1' : null); }
@@ -236,7 +235,15 @@ function bbDoneSync(){
 }
 if(bbDoneBtn) bbDoneBtn.addEventListener('click', function(){ var k = bbDoneBtn.getAttribute('data-prog'); if(k) progToggle(k); });
 document.addEventListener('chart:page', bbDoneSync);
-function progDone(k){ if(progIs(k)) return; progWrite(k, true); progRender(k, true); turnDone(k); }
+function progDone(k){
+  if(!progIs(k)){ progWrite(k, true); progRender(k, true); turnDone(k); }
+  /* Lesson 7 is done when its scenarios are done and the final check is passed */
+  if((k === 'scn' || k === 'quiz') && progIs('scn') && progIs('quiz')) progDone('staffrole');
+}
+/* lessons with nothing to answer count as done when the learner reaches them */
+function progOnArrive(k){ if(k === 'tpm' || k === 'context') progDone(k); }
+document.addEventListener('chart:page', function(ev){ progOnArrive(ev.detail && ev.detail.key); });
+window.setTimeout(function(){ if(window.chartPager) progOnArrive(window.chartPager.current().key); }, 60);
 function progToggle(k){ var v = !progIs(k); progWrite(k, v); progRender(k, v); if(v) turnDone(k); else untask(k); }
 function progOpen(open){ if(!progPanel || !progBtn) return; progPanel.hidden = !open; progBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
 if(progBtn) progBtn.addEventListener('click', function(){ progOpen(progPanel && progPanel.hidden); });
@@ -308,7 +315,7 @@ document.addEventListener('keydown', function(e){
 /* ══════════ lesson 1: three moments open in place, then one check ══════════
    Done when all three moments are open and the check is answered. */
 var whySeen = {}, whyChecked = false;
-function whyMaybeDone(){ if(Object.keys(whySeen).length === 1 && whyChecked) progDone('why'); }
+function whyMaybeDone(){ if(whyChecked) progDone('why'); }
 document.addEventListener('fe:drilldone', function(e){ if(e.detail === 'why'){ whyChecked = true; whyMaybeDone(); } });
 (function(){
   var list = $('#momentList'); if(!list) return;
@@ -319,18 +326,6 @@ document.addEventListener('fe:drilldone', function(e){ if(e.detail === 'why'){ w
   }); });
 })();
 
-/* ══════════ lesson 4: the four related policies, opened in place ══════════ */
-(function(){
-  var list = $('#policyList'), status = $('#contextStatus'); if(!list) return;
-  var btns = $$('button', list), seen = {};
-  function paint(){ var n = Object.keys(seen).length; if(status) status.textContent = n + ' of ' + btns.length + ' policies opened.' + (n === btns.length ? ' Activity complete.' : ''); if(n === btns.length) progDone('context'); }
-  btns.forEach(function(b, i){ b.addEventListener('click', function(){
-    var o = b.getAttribute('aria-expanded') !== 'true', d = document.getElementById(b.getAttribute('aria-controls'));
-    b.setAttribute('aria-expanded', o ? 'true' : 'false'); if(d) d.hidden = !o;
-    if(o){ seen[i] = 1; paint(); }
-  }); });
-  paint();
-})();
 
 /* ══════════ tabs with one check each: the three principles, and time / place / manner ══════════ */
 var TABSETS = {
@@ -388,7 +383,7 @@ function buildTabs(box){
   var tabs = $$('[role="tab"]', box), panels = $$('[role="tabpanel"]', box);
   var hasQ = T.tabs.some(function(t){ return t.q; });
   if(!hasQ) box.classList.add('fe-noq');
-  function paint(){ var k = Object.keys(answered).length; if(status) status.textContent = k + ' of ' + n + (hasQ ? ' done.' : ' opened.') + (k === n ? ' Activity complete.' : ''); if(k === n) progDone(T.prog); }
+  function paint(){ var k = Object.keys(answered).length; if(status) status.textContent = k + ' of ' + n + ' done.' + (k === n ? ' Activity complete.' : ''); if(k === n) progDone(T.prog); }
   function sel(i, focus){
     if(!T.tabs[i].q && !answered[i]){ answered[i] = 1; tabs[i].classList.add('done'); paint(); }
     tabs.forEach(function(t, ti){ t.setAttribute('aria-selected', ti === i ? 'true' : 'false'); t.tabIndex = ti === i ? 0 : -1; });
@@ -459,7 +454,7 @@ function buildScenario(el){
   });
 }
 var CALL_SETS = { event:['ev1', 'ev2', 'ev3'] };
-var CALL_PROG = { event:{ prog:'staffrole', noun:'scenarios', status:'#scenariosStatus', narr:'staffrole/s' } };
+var CALL_PROG = { event:{ prog:'scn', noun:'done', status:'#scenariosStatus', narr:'staffrole/s' } };
 function buildCalls(el){
   var name = el.getAttribute('data-calls'), keys = CALL_SETS[name]; if(!keys) return;
   var cfg = CALL_PROG[name], status = $(cfg.status), found = {}, cur = 0;
@@ -486,10 +481,10 @@ $$('[data-calls]').forEach(buildCalls);
 
 /* ══════════ drills: one card at a time, feedback after each ══════════ */
 var DRILLS = {
-  why: { prog:null, verb:'answered', items:[
+  why: { prog:null, verb:'done', items:[
     { s:'The university’s commitment is...', opts:['To limit disagreement to approved settings', 'To maintain an environment in which disagreement and intellectual exploration can occur', 'To make sure no one hears ideas they find offensive'], a:1, x:'The university’s commitment is not merely to allow disagreement, but to maintain an environment in which disagreement and intellectual exploration can occur.' }
   ]},
-  role: { prog:'role', verb:'decided', items:[
+  role: { prog:'role', verb:'done', items:[
     { s:'Staff should model...', opts:['Assumption', 'Curiosity'], a:1, x:'Curiosity over assumption.' },
     { s:'When facilitating dialogue, staff should model...', opts:['Questions', 'Declarations'], a:0, x:'Questions over declarations when facilitating dialogue.' },
     { s:'Staff should model...', opts:['Avoidance of difficult topics', 'Rigorous, respectful debate'], a:1, x:'Rigorous, respectful debate over avoidance of difficult topics. Staff should also model consistency in applying university rules, de-escalation over confrontation, and respect for expression while maintaining appropriate boundaries on conduct.' }
@@ -545,7 +540,7 @@ var MYTHS = [
   }).join('');
   function paint(){
     var n = Object.keys(calls).length, b = Object.keys(calls).filter(function(k){ return calls[k] === 1; }).length;
-    if(status) status.textContent = n + ' of ' + MYTHS.length + ' answered.' + (n === MYTHS.length ? ' Activity complete.' : '');
+    if(status) status.textContent = n + ' of ' + MYTHS.length + ' done.' + (n === MYTHS.length ? ' Activity complete.' : '');
     set('myths-believed', String(b));
     if(n === MYTHS.length) progDone('myths');
   }
@@ -571,12 +566,11 @@ var QUIZ = [
     x:'Vanderbilt’s policy sets forth clear time, place, and manner limitations for demonstrations and protests, and the university enforces the policy when those limitations are violated.',
     xr:'Vanderbilt’s policy sets forth clear time, place, and manner limitations for demonstrations and protests, and the university enforces the policy when those limitations are violated.',
     xw:'Vanderbilt’s time, place, and manner limitations are part of university policy and are enforced when violations occur.' },
-  { seg:'Time, place, and manner', q:'Where can demonstrations and protests not occur?', opts:['Classrooms while classes are occurring', 'Anywhere a message is controversial', 'Any outdoor space on campus'], a:0, x:'Classrooms or meeting spaces while classes or private meetings are occurring are among the places listed. The message never decides the place.' },
-  { seg:'Staff role', q:'Students ask a staff member to cancel an event because the speaker’s views are offensive. Which response best reflects Vanderbilt’s approach?', opts:['Cancel the event if enough students object', 'Explain that disagreement or offense alone does not determine whether expression may occur, and discuss opportunities for dialogue or counterexpression', 'Tell the students they should not object to invited speakers'], a:1, x:'Expression does not lose protection simply because it is controversial, unpopular, disagreeable, or offensive. Vanderbilt encourages discussion, debate, and dialogue in response to opposing ideas.' }
+  { seg:'Time, place, and manner', q:'Where can demonstrations and protests not occur?', opts:['Classrooms while classes are occurring', 'Anywhere a message is controversial', 'Any outdoor space on campus'], a:0, x:'Classrooms or meeting spaces while classes or private meetings are occurring are among the places listed. The message never decides the place.' }
 ];
 (function(){
   var box = $('#quizBox'), status = $('#quizStatus'), done = $('#quizDone'); if(!box) return;
-  var PASS = 4, cur = 0, score = 0, answered = {};
+  var PASS = 3, cur = 0, score = 0, answered = {};
   function render(){
     cur = 0; score = 0; answered = {};
     box.innerHTML = QUIZ.map(function(it, i){
@@ -585,11 +579,11 @@ var QUIZ = [
         '</div><p class="kq-x" role="status"></p><div class="kq-nav">' + (i < QUIZ.length - 1 ? '<button type="button" class="btn btn-primary btn-sm" data-next="1">Next question' + ARROW + '</button>' : '<button type="button" class="btn btn-primary btn-sm" data-finish="1">See my score</button>') + '</div></div>';
     }).join('');
     done.classList.remove('show'); done.innerHTML = '';
-    if(status) status.textContent = '0 of ' + QUIZ.length + ' answered.';
+    if(status) status.textContent = '0 of ' + QUIZ.length + ' done.';
   }
   function show(i){ $$('.kq', box).forEach(function(q, qi){ q.classList.toggle('cur', qi === i); }); cur = i; var f = $$('.kq', box)[i].querySelector('button:not([disabled])'); if(f) f.focus({ preventScroll:true }); }
   function finish(){
-    var t = score === QUIZ.length ? ['Perfect score.', 'Turn the page and put it into practice.'] : score >= PASS ? ['Well done.', 'Reread the explanation under the one you missed, then turn the page.'] : ['Almost there.', 'Four of five finishes the check. Each question names the lesson to revisit; then retake it.'];
+    var t = score === QUIZ.length ? ['Perfect score.', 'Turn the page and put it into practice.'] : score >= PASS ? ['Well done.', 'Reread the explanation under the one you missed, then turn the page.'] : ['Almost there.', 'Three of four finishes the check. Each question names the lesson to revisit; then retake it.'];
     done.innerHTML = '<div class="big-score">' + score + ' / ' + QUIZ.length + '</div><h3>' + t[0] + '</h3><p>' + t[1] + '</p><button type="button" class="btn btn-ghost btn-sm" id="quizRetake">Retake the check</button>';
     done.classList.add('show');
     $$('.kq', box).forEach(function(q){ q.classList.remove('cur'); });
@@ -607,7 +601,7 @@ var QUIZ = [
     q.classList.add(ok ? 'right' : 'wrong');
     q.querySelector('.kq-x').innerHTML = '<b>' + (ok ? (it.xr ? 'Correct. ' : 'Right. ') : (it.xw ? 'Incorrect. ' : 'Incorrect. The answer is: ' + esc(it.opts[it.a]) + '. ')) + '</b>' + esc(ok ? (it.xr || it.x) : (it.xw || it.x));
     if(!answered[i]){ answered[i] = 1; if(ok) score++; }
-    if(status) status.textContent = Object.keys(answered).length + ' of ' + QUIZ.length + ' answered.';
+    if(status) status.textContent = Object.keys(answered).length + ' of ' + QUIZ.length + ' done.';
   });
   render();
 })();
@@ -671,7 +665,7 @@ function buildPrint(){
     ['The staff role', 'Focus on conduct, not viewpoint. Know the appropriate contact, follow the direction of designated university officials, and avoid unnecessary escalation.']
   ];
   html += '<section class="ps-recap"><h2>What the course covered</h2><ol>' + RECAP.map(function(r, i){ return '<li><span class="ps-n">' + (i + 1) + '</span><span><b>' + esc(r[0]) + '.</b> ' + esc(r[1]) + '</span></li>'; }).join('') + '</ol></section>';
-  html += '<section class="ps-row"><div class="ps-stat"><b>' + done + '/' + SECTIONS.length + '</b><span>activities complete</span></div><div class="ps-stat"><b>' + (score === null ? '&ndash;' : esc(score) + '/5') + '</b><span>final check score</span></div><div class="ps-stat"><b>' + (get('myths-believed') === null ? '&ndash;' : esc(get('myths-believed')) + '/5') + '</b><span>misconceptions I agreed with</span></div></section>';
+  html += '<section class="ps-row"><div class="ps-stat"><b>' + done + '/' + SECTIONS.length + '</b><span>activities complete</span></div><div class="ps-stat"><b>' + (score === null ? '&ndash;' : esc(score) + '/' + QUIZ.length) + '</b><span>final check score</span></div><div class="ps-stat"><b>' + (get('myths-believed') === null ? '&ndash;' : esc(get('myths-believed')) + '/5') + '</b><span>misconceptions I agreed with</span></div></section>';
   html += '<section><h2>My next move</h2>' + (pick !== null ? '<p class="ps-sub">' + esc(CONSIDER[+pick] || '') + '</p>' : '') + '<p class="ps-write">' + (move ? esc(move) : '<span class="ps-empty">Not written yet. Lesson 6, from principle to practice.</span>') + '</p>' +
     (forum ? '<h3>Where we create opportunities to encounter different perspectives</h3><p class="ps-write">' + esc(forum) + '</p>' : '') + '</section>';
   html += '<section><h2>My office’s contact</h2><p class="ps-write">Contact: ______________________ &nbsp; Phone: ______________</p></section>';

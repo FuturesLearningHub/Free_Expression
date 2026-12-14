@@ -2,7 +2,7 @@
 
 A self-paced staff training from People, Culture and Belonging, built from
 the *Free Expression at Vanderbilt: Draft Outline* (proposed PCB online staff
-training). Nine lessons, about twenty minutes, one idea per page, with a
+training). Eight lessons, about twenty minutes, one idea per page, with a
 Listen button on every page. Built on the **Vanderbilt Voyage Online** engine
 (`FuturesLearningHub/Voyage_Online`) in the Vanderbilt brand, so it looks and behaves
 like Voyage.
@@ -23,6 +23,18 @@ Vanderbilt: Draft Outline*. No examples are invented. Wrong answer choices
 are built from the outline's own lists (for example, a time rule offered as
 the answer to a manner question) or from its myths. The only original words
 are headlines, activity instructions, and wrong-answer distractors.
+
+### Navigation restructure, 2026-12-14 (applied)
+
+To make the format more uniform and progress easier to track: clicks are
+kept only where the learner answers something. Lesson 1's history is shown,
+not behind a button. Lesson 5's time, place, and manner tabs are optional,
+and Lesson 6 shows all four policies with their links; both lessons count as
+done on arrival. The role of staff and the final check are one page (Lesson
+7): the staff guidance on screen, then the three scenarios, then four final
+questions (the old question 5 repeated Scenario 1), three of four to pass;
+the lesson is done when the scenarios are done and the check is passed. Every
+counter reads "k of n done." The course is now 8 lessons on 11 pages.
 
 ### Leadership review, round 2, 2026-12-14 (applied)
 

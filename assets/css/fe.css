@@ -255,8 +255,8 @@
 .fe-history cite{ font-style:italic; }
 #momentList button[aria-expanded="true"]{ border-radius:var(--r) var(--r) 0 0; }
 
-/* nine lessons: the rail fills in ninths */
-.v-rail::before{ background:linear-gradient(90deg, var(--eyebrow) calc(var(--l,0) * 11.111%), rgba(255,255,255,.14) 0); }
+/* eight lessons: the rail fills in eighths */
+.v-rail::before{ background:linear-gradient(90deg, var(--eyebrow) calc(var(--l,0) * 12.5%), rgba(255,255,255,.14) 0); }
 .v-rail[data-lesson="7"]{ --l:7; } .v-rail[data-lesson="8"]{ --l:8; } .v-rail[data-lesson="9"]{ --l:9; }
 
 /* Lesson 1: Chancellor Heard's words */
@@ -264,3 +264,16 @@
 .fe-heard blockquote{ margin:0; }
 .fe-heard p{ margin:0; font-family:var(--serif); font-style:italic; font-size:1.02rem; line-height:1.45; color:var(--tx); }
 .fe-heard figcaption{ margin-top:6px; font-family:var(--cond); font-weight:700; font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; color:var(--eyebrow); }
+
+/* restructure, 2026-12-14: content shown, not hidden behind clicks */
+.fe-history-open{ margin-top:0; border-top:1px solid var(--eyebrow); border-radius:var(--r); padding:12px 14px 14px; }
+.fe-history-h{ margin:0 0 6px !important; font-weight:600; color:var(--tx) !important; font-size:1rem !important; }
+.fe-pols{ list-style:none; margin:0; padding:0; display:grid; gap:10px; counter-reset:pol; }
+.fe-pols li{ counter-increment:pol; position:relative; border:1px solid var(--bd); background:var(--card); border-radius:var(--r); padding:12px 14px 12px 52px; }
+.fe-pols li::before{ content:counter(pol); position:absolute; left:16px; top:10px; font-family:var(--serif); font-size:1.5rem; color:var(--eyebrow); }
+.fe-pols b{ display:block; font-weight:600; }
+.fe-pols p{ margin:4px 0 0; color:var(--tx2); font-size:.92rem; line-height:1.5; }
+.fe-pols a{ display:inline-block; margin-top:6px; color:var(--link); font-size:.92rem; font-weight:600; text-decoration:underline; text-underline-offset:3px; min-height:24px; }
+.fe-rolepts{ margin:6px 0 clamp(14px,2.4vh,22px); }
+.fe-subh{ margin:clamp(18px,3vh,30px) 0 10px; font-family:var(--cond); font-weight:700; font-size:.82rem; letter-spacing:.09em; text-transform:uppercase; color:var(--eyebrow); }
+.fe-subh span{ margin-left:10px; color:var(--tx2); letter-spacing:.04em; }
